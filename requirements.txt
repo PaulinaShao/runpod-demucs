@@ -1,0 +1,9 @@
+runpod
+demucs>=4.0.0
+torch
+torchaudio
+numpy
+soundfile
+librosa
+requests
+pydub
