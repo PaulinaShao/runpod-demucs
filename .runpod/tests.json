@@ -1,0 +1,113 @@
+{
+  "tests": [
+    {
+      "name": "separate_4stem_basic",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "task": "separate",
+        "model": "htdemucs",
+        "output_format": "wav"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "separate_6stem_htdemucs_6s",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "task": "separate",
+        "model": "htdemucs_6s",
+        "output_format": "wav"
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "vocals_only",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "task": "vocals",
+        "model": "htdemucs",
+        "output_format": "wav"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "instrumental_karaoke",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "task": "karaoke",
+        "model": "htdemucs",
+        "output_format": "wav"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "custom_stems_bass_drums",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "task": "custom_stems",
+        "stems": ["bass", "drums"],
+        "model": "htdemucs",
+        "output_format": "wav"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "batch_audios",
+      "input": {
+        "audios": [
+          {"type": "url", "data": "https://github.com/openai/whisper/raw/main/tests/jfk.flac"},
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/en/4/4d/Roosevelt_-_Pearl_Harbor.ogg"}
+        ],
+        "task": "vocals",
+        "model": "htdemucs",
+        "output_format": "wav"
+      },
+      "timeout": 360000
+    },
+    {
+      "name": "mp3_output",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "task": "separate",
+        "model": "htdemucs",
+        "output_format": "mp3",
+        "mp3_bitrate": 320
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "mdx_extra_commercial",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "task": "separate",
+        "model": "mdx_extra",
+        "output_format": "wav"
+      },
+      "timeout": 300000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "DEMUCS_MODEL",
+        "value": "htdemucs"
+      },
+      {
+        "key": "DEMUCS_DEVICE",
+        "value": "cuda"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}

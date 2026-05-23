@@ -1,0 +1,68 @@
+{
+  "title": "Runpod Demucs (Music Source Separation · 4/6 stems)",
+  "description": "Serverless music source separation powered by Demucs v4 (Hybrid Transformer Demucs). Splits any track into vocals/drums/bass/other (4-stem) or vocals/drums/bass/other/guitar/piano (6-stem with htdemucs_6s), and supports vocals-only, instrumental/karaoke, and custom-stem outputs. Returns base64 WAV/MP3/FLAC per stem. Note: htdemucs* weights are CC-BY-NC (non-commercial). Use mdx_extra / mdx_extra_q / hdemucs_mmi for commercial deployments.",
+  "type": "serverless",
+  "category": "audio",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 15,
+    "presets": [
+      {
+        "name": "htdemucs (4-stem default)",
+        "defaults": {
+          "DEMUCS_MODEL": "htdemucs",
+          "DEMUCS_DEVICE": "cuda"
+        }
+      },
+      {
+        "name": "htdemucs_ft (best 4-stem)",
+        "defaults": {
+          "DEMUCS_MODEL": "htdemucs_ft",
+          "DEMUCS_DEVICE": "cuda"
+        }
+      },
+      {
+        "name": "htdemucs_6s (vocals+drums+bass+other+guitar+piano)",
+        "defaults": {
+          "DEMUCS_MODEL": "htdemucs_6s",
+          "DEMUCS_DEVICE": "cuda"
+        }
+      },
+      {
+        "name": "mdx_extra (MIT-licensed weights)",
+        "defaults": {
+          "DEMUCS_MODEL": "mdx_extra",
+          "DEMUCS_DEVICE": "cuda"
+        }
+      },
+      {
+        "name": "Vocals-Only (htdemucs)",
+        "defaults": {
+          "DEMUCS_MODEL": "htdemucs",
+          "DEMUCS_DEVICE": "cuda"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "DEMUCS_MODEL",
+        "input": {
+          "name": "Demucs model",
+          "type": "string",
+          "description": "Which Demucs model to load. Options: htdemucs (default, 4-stem), htdemucs_ft (slower, better), htdemucs_6s (6-stem with guitar+piano), mdx_extra, mdx_extra_q, hdemucs_mmi. htdemucs* weights are CC-BY-NC (research only).",
+          "default": "htdemucs"
+        }
+      },
+      {
+        "key": "DEMUCS_DEVICE",
+        "input": {
+          "name": "Compute device",
+          "type": "string",
+          "description": "'cuda' for GPU (recommended), 'cpu' to fall back to CPU (~10x slower).",
+          "default": "cuda"
+        }
+      }
+    ]
+  }
+}
