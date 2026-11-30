@@ -2,11 +2,14 @@ FROM nvidia/cuda:12.1.0-cudnn8-runtime-ubuntu22.04
 
 WORKDIR /app
 
-RUN apt-get update -y \
-    && apt-get install -y --no-install-recommends \
-       python3-pip python3-dev build-essential \
-       ffmpeg libsndfile1 \
-    && rm -rf /var/lib/apt/lists/*
+# Use a more reliable mirror and make apt resilient
+RUN sed -i 's|http://archive.ubuntu.com/ubuntu|http://mirrors.kernel.org/ubuntu|g' /etc/apt/sources.list \
+ && sed -i 's|http://security.ubuntu.com/ubuntu|http://mirrors.kernel.org/ubuntu|g' /etc/apt/sources.list \
+ && apt-get update -y \
+ && apt-get install -y --no-install-recommends \
+      python3-pip python3-dev build-essential \
+      ffmpeg libsndfile1 \
+ && rm -rf /var/lib/apt/lists/*
 
 RUN ldconfig /usr/local/cuda-12.1/compat/ || true
 
